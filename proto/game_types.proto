@@ -214,6 +214,7 @@ enum AbilityConditionID {
   ABILITY_CONDITION_LETHAL_DAMAGE = 13; // ダメージ反映後HPが0以下になる直前に条件成立.
   ABILITY_CONDITION_STATUS_ABNORMALITY_APPLICATION = 14; // 状態異常付与判定を受ける直前に条件成立.
   ABILITY_CONDITION_TARGET_HP_AT_OR_BELOW_THRESHOLD_NORMAL_ATTACK = 15; // 指定HP閾値以下の敵が存在する通常攻撃時に条件成立.
+  ABILITY_CONDITION_ALLY_INCAPACITATED = 16; // 自身以外の味方が生存HPから0へ移行して戦闘不能確定するたびに成立。SCALE_WITH_ALLY_KO_COUNT専用。
 }
 
 enum AbilityTurnTiming {
@@ -432,7 +433,8 @@ message SkillBattleState {
 message AbilityBattleState {
   uint32 ability_id = 1; // Abilityスロットに設定されたアビリティID. 論理型AbilityID.
   uint32 activation_count = 2; // 当該戦闘中にこのAbilityIDが発動した累計回数. 論理型Count.
-  bool activated_this_turn = 3; // 現在ターン内でこのAbilityIDがすでに発動済みの場合true. ターン開始時にfalseへ戻す.
+  bool activated_this_turn = 3; // 現在ターン内でこのAbilityIDがすでに発動済みの場合true. ターン開始時にfalseへ戻す。味方KOスタック効果は各KOイベントで加算するため例外。
+  uint32 ally_ko_stack_count = 4; // SCALE_WITH_ALLY_KO_COUNTの成立済みスタック数。蘇生しても維持、Quest Wave間引継ぎ。新戦闘で0。
 }
 
 // Skill由来の反撃・挑発・追撃および次回攻撃補正は一時状態として保持する。
