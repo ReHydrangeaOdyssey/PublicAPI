@@ -204,6 +204,7 @@ fn party(characters: &[p::ArenaPartyCharacter]) -> Result<(), Failure> {
             || !positions.insert(c.position)
             || c.follower_character_id.len() != 2
             || c.ability_id.len() != 2
+            || c.ability_id.contains(&0)
         {
             return Err(Failure::BAD_REQUEST);
         }

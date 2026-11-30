@@ -437,6 +437,25 @@ message AbilityBattleState {
   uint32 ally_ko_stack_count = 4; // SCALE_WITH_ALLY_KO_COUNTの成立済みスタック数。蘇生しても維持、Quest Wave間引継ぎ。新戦闘で0。
 }
 
+// オフラインQuestの端末内編集済み編成。`./settings/quest_party.json`が永続正本。
+// Arena/GuildBattleのServer編成メッセージと混用しない。
+message QuestPartyAbilitySlotData {
+  uint32 slot_index = 1; // Abilityスロット番号0または1。装備なしのスロットも必ず保持する。
+  uint32 ability_id = 2; // 0=未装備、それ以外=Ability Masterに実在する正のAbilityID。
+}
+
+message QuestPartyMemberData {
+  uint32 character_id = 1; // GameAssetsで登録されたCharacterID。編成内で一意。
+  uint32 position_no = 2; // Formation内部番号1..9。編成内で一意。
+  repeated QuestPartyAbilitySlotData ability_slots = 3; // 必ず2件。slot_index=0,1を1件ずつ保持。未装備はability_id=0。
+}
+
+message QuestPartyData {
+  uint32 formation_id = 1; // Formation CSVで検証済みのID。
+  repeated QuestPartyMemberData members = 2; // 1..5件。Member順は編成入力順を維持。
+  uint64 revision = 3; // OPFS JSONのrevision。JSON安全整数の1..2^53-1のみ許可。
+}
+
 // Skill由来の反撃・挑発・追撃および次回攻撃補正は一時状態として保持する。
 message SkillNextAttackDamageState {
   uint32 source_skill_id = 1;
