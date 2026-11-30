@@ -549,6 +549,8 @@ message TacticsActiveEffectState {
   bool erase_consumed = 10; // ERASEが最初の通常攻撃ダメージを0にする効果をすでに消費した場合true. ERASE以外ではfalse.
   uint64 source_player_id = 11; // この効果を発動したPlayerID.
   uint64 source_guild_id = 12; // この効果を発動したPlayerが使用時点で所属するGuildID.
+  optional uint32 effect_index = 13; // 0始まりのTacticsMasterData.effects Index. Presence必須.
+  optional uint32 stage = 14; // 発動時の有効段階. Presence必須, 現行1..5.
 }
 
 enum TacticsCategory {

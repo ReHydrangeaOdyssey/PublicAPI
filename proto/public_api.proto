@@ -372,6 +372,8 @@ message TacticsActiveEffectState {
   bool erase_consumed = 10;
   uint64 source_player_id = 11; // PlayerID that activated this effect.
   uint64 source_guild_id = 12; // GuildID of the activating player at activation time.
+  optional uint32 effect_index = 13; // 0始まりのTacticsMasterData.effects Index. Presence必須.
+  optional uint32 stage = 14; // 発動時の有効段階. Presence必須, 現行1..5.
 }
 
 message ApiErrorResponse {
@@ -632,7 +634,9 @@ message GuildBattleAnnihilationResponse {
   repeated BattleCharacterStatus own_characters = 6; // Selected own characters at battle start, up to 5.
   uint64 enemy_player_id = 7;
   uint32 enemy_formation_id = 8;
-  repeated TacticsActiveEffectState battle_tactics_effects = 9; // Only effects relevant to this battle, as at battle start.
+  reserved 9;
+  reserved "battle_tactics_effects";
+  repeated fixed32 packed_battle_tactics_effects = 10 [packed = true]; // Battle replay only; 1 effect per 32-bit word. See api_payload.md.
 }
 
 // 継続中の騎士団戦参加者が開くServer -> Client通知ストリーム.
