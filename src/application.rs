@@ -45,6 +45,15 @@ async fn boundary(
     if request.version() != axum::http::Version::HTTP_2 {
         return Failure::BAD_REQUEST.into_response();
     }
+    if request.uri().path().ends_with("/GuildBattleSortie")
+        && request
+            .headers()
+            .get_all(header::CONTENT_ENCODING)
+            .iter()
+            .any(|value| value.as_bytes() != b"identity")
+    {
+        return Failure(StatusCode::UNSUPPORTED_MEDIA_TYPE, 0).into_response();
+    }
     let origin = request.headers().get(header::ORIGIN).cloned();
     let valid_origin = origin
         .as_ref()
@@ -57,6 +66,10 @@ async fn boundary(
     }
     let mut response = rpc::normalize_response(next.run(request).await);
     if valid_origin {
+        response.headers_mut().insert(
+            header::ACCESS_CONTROL_EXPOSE_HEADERS,
+            HeaderValue::from_static("Content-Encoding"),
+        );
         if let Some(origin) = origin {
             response
                 .headers_mut()
