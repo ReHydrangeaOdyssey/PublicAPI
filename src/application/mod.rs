@@ -1,4 +1,5 @@
 mod boundary;
+pub(crate) mod player;
 use boundary::{boundary, preflight};
 
 use crate::{
@@ -302,7 +303,7 @@ fn cookie_response(mut response: Response, token: &[u8]) -> Result<Response, Fai
 }
 async fn authorize() -> Response {
     ([(header::CONTENT_TYPE,"text/html; charset=utf-8"),(header::CONTENT_SECURITY_POLICY,"default-src 'none'; script-src 'self'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"),
-        (header::REFERRER_POLICY,"no-referrer")],include_str!("../static/authorize.html")).into_response()
+        (header::REFERRER_POLICY,"no-referrer")],include_str!("../../static/authorize.html")).into_response()
 }
 async fn authorize_script(State(state): State<Application>) -> Response {
     let settings = serde_json::json!({ "providers":state.auth.providers, "version":state.required_version,
@@ -312,7 +313,7 @@ async fn authorize_script(State(state): State<Application>) -> Response {
         format!(
             "const settings = {};\n{}",
             settings,
-            include_str!("../static/authorize.js")
+            include_str!("../../static/authorize.js")
         ),
     )
         .into_response()

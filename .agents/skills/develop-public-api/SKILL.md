@@ -11,7 +11,7 @@ description: PublicAPIのブラウザ認証・公開Protobuf RPC・内部API転�
 
 Specifications/design/server/ 配下の public_api.md、session.md と design/system/api_transport.md・api_request_validation.md を対象機能に応じて読む。通信型を変更するときはSpecificationsのprotoと各利用側のコピー・生成設定を照合する。
 
-- `application.rs` が公開RPC・認可画面・CORSの入口、`player.rs` がプレイヤー系転送、`auth.rs` がJWT/Cookie/CSRF検証。
+- `src/application/mod.rs` が公開RPC・認可画面・CORSの入口、`src/application/player.rs` がプレイヤー系転送、`src/auth/mod.rs` がJWT/Cookie/CSRF検証。
 - BodyとAuthorization HeaderのAccess Token一致、Player ID、sid、issuer/audience、有効期限を検証し、内部Contextは検証結果から作る。
 - Cookieを使う認可画面と静的ClientのCross-Origin RPCを区別する。Originは完全一致、Refresh CookieはSecure/HttpOnly/SameSite=Strict/Path=/。CSRF検証を省かない。
 - PKCEコードはPrivateAPIで単回使用を確定する。ブラウザ側にRefresh TokenやAccess Tokenを永続保存する経路を追加しない。
