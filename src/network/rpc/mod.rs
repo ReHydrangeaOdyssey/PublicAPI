@@ -1,3 +1,5 @@
+pub mod protocol;
+
 use crate::protocol::game::publicapi::ApiErrorResponse;
 use axum::{
     body::Bytes,
