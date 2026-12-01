@@ -23,4 +23,4 @@ Specifications/design/server/ 配下の public_api.md、session.md と design/sy
 
 既存テストが対象機能を検証する場合は実行し、`cargo build --offline --locked`、`cargo clippy --offline --locked -- -D warnings`、`cargo fmt --check` で確認する。依存未取得なら無断で外部取得せず、必要なものを示す。新規テストの作成は適用されるAGENTS.mdとユーザー指示に従う。
 
-READMEの実装済み機能と未接続箇所を実コードに合わせる。運用環境が必要な未実施検証をビルド結果と区別して報告する。skill自体は依存追加、DB migration実行、pushやデプロイへの許可を与えない。
+docs/implementation-status.mdの実装済み機能と未接続箇所を実コードに合わせ、READMEはドキュメントへのリンク集として保つ。運用環境が必要な未実施検証をビルド結果と区別して報告する。skill自体は依存追加、DB migration実行、pushやデプロイへの許可を与えない。
